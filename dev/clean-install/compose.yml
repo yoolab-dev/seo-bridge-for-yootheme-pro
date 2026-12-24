@@ -3,7 +3,7 @@
 # so it never touches the shared sandbox. Torn down with `down -v` by dev/clean-install.sh.
 #   WordPress: http://localhost:8180 · Joomla: http://localhost:8190 (127.0.0.1 only)
 # Throwaway local-only credentials. YOOtheme Pro zips are licensed and not in this repo: they are
-# mounted from page-builder/sandbox (override with YOOTHEME_WP_ZIP / YOOTHEME_J_ZIP).
+# mounted from the workspace's yootheme/ folder (override with YOOTHEME_WP_ZIP / YOOTHEME_J_ZIP).
 # CPU budget: every service shares cpuset 0-7 (the project never uses more than 8 cores).
 
 name: seobridge-clean
@@ -37,7 +37,7 @@ services:
     environment: *wp-env
     volumes:
       - wp-html:/var/www/html
-      - ${YOOTHEME_WP_ZIP:-../../../page-builder/sandbox/yootheme_wp_5.0.56.zip}:/pkg/yootheme.zip:ro
+      - ${YOOTHEME_WP_ZIP:-../../../yootheme/yootheme_wp_5.0.60.zip}:/pkg/yootheme.zip:ro
       - ../../dist:/pkg/dist:ro
       - ../fixtures:/fx:ro
 
@@ -50,7 +50,7 @@ services:
     environment: *wp-env
     volumes:
       - wp-html:/var/www/html
-      - ${YOOTHEME_WP_ZIP:-../../../page-builder/sandbox/yootheme_wp_5.0.56.zip}:/pkg/yootheme.zip:ro
+      - ${YOOTHEME_WP_ZIP:-../../../yootheme/yootheme_wp_5.0.60.zip}:/pkg/yootheme.zip:ro
       - ../../dist:/pkg/dist:ro
       - ../fixtures:/fx:ro
 
@@ -81,7 +81,7 @@ services:
       JOOMLA_ADMIN_EMAIL: admin@example.test
     volumes:
       - joomla-html:/var/www/html
-      - ${YOOTHEME_J_ZIP:-../../../page-builder/sandbox/yootheme_j_5.0.56.zip}:/pkg/yootheme.zip:ro
+      - ${YOOTHEME_J_ZIP:-../../../yootheme/yootheme_j_5.0.60.zip}:/pkg/yootheme.zip:ro
       - ../../dist:/pkg/dist:ro
       - ../fixtures:/fx:ro
 

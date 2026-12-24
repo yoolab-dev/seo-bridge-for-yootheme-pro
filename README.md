@@ -4,8 +4,8 @@ Open-source bridge (MIT) between YOOtheme Pro and the SEO plugin your site alrea
 uses. It feeds that plugin with values it cannot see in a YOOtheme site: dynamic-template fields
 as title, description and social image. It does **not** replace your SEO plugin.
 
-**Status:** 0.4.0 — [released](https://github.com/lvl99pro/seo-bridge-for-yootheme-pro/releases/tag/v0.4.0). It has been tested on WordPress
-(Yoast, Rank Math, All in One SEO, SEOPress, The SEO Framework, no SEO plugin) and Joomla (core schema.org on and off) with YOOtheme Pro 5.0.58.
+**Status:** 0.5.0 — [released](https://github.com/yoolab-dev/seo-bridge-for-yootheme-pro/releases/tag/v0.5.0). It has been tested on WordPress
+(Yoast, Rank Math, All in One SEO, SEOPress, The SEO Framework, no SEO plugin) and Joomla 5.4 and 6.2 (core schema.org on and off) with YOOtheme Pro 5.0.60.
 The log of every step is in [docs/spike-phase0.md](docs/spike-phase0.md); the changes are in
 [CHANGELOG.md](CHANGELOG.md).
 
@@ -21,15 +21,18 @@ structured data.
   **System - SEO Bridge for YOOtheme Pro** in the plugin manager.
 
 Check the download against `SHA256SUMS` (`sha256sum -c SHA256SUMS`). Requirements: PHP 8.3+ and
-YOOtheme Pro 5.0.53 or later.
+YOOtheme Pro 5.0.60 or later.
 
-**Security floor.** YOOtheme Pro 5.0.0–5.0.52 have an unauthenticated remote code execution in
+**Why 5.0.60.** It fixes an unauthenticated remote code execution in YOOtheme Pro itself
+(CVE-2026-154967, 5.0.0–5.0.59). The bridge still runs on 5.0.53–5.0.59, because switching it off
+would not protect the site, but it is no longer tested there: update YOOtheme Pro.
+
+**Security lock below 5.0.53.** YOOtheme Pro 5.0.0–5.0.52 have an unauthenticated remote code execution in
 the image handler (CVE-2026-102785, CVSS 10). The bridge turns builder image paths into URLs
 through that code, so on those versions it stays off: no element, no head tags, no structured
 data. Administrators who may update the theme (WordPress) or manage extensions (Joomla) see a
 notice, and the log gets `event=seo_bridge.unsupported_yootheme level=WARN`. Update YOOtheme Pro
 first; the bridge turns itself back on.
-Plan: [`../docs/research/2026-12-10-seo-bridge-plan.md`](../docs/research/2026-12-10-seo-bridge-plan.md).
 
 ## Use
 

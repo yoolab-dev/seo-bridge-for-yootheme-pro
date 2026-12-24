@@ -22,13 +22,15 @@
 # Leaves the sandbox as found: fixture restored, test meta removed, Yoast active.
 #
 # Usage: dev/run-wp-matrix.sh [<sandbox-dir>]   (default: ../page-builder/sandbox)
+#        WP_URL=http://localhost:8280 for a copy of the sandbox on another port.
 set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
 sandbox="${1:-$root/../page-builder/sandbox}"
-url="http://localhost:8080/static-test-post-14/"
-page_url="http://localhost:8080/seo-bridge-page/"
-plain_url="http://localhost:8080/sample-page/" # no builder layout: theme templates and breadcrumbs
+site="${WP_URL:-http://localhost:8080}"
+url="$site/static-test-post-14/"
+page_url="$site/seo-bridge-page/"
+plain_url="$site/sample-page/" # no builder layout: theme templates and breadcrumbs
 featured="test-image-6.jpg" # attachment 526, the post's featured image
 static="test-image-5.jpg"   # first other image in the library (proof-static-image.php)
 title_yoast="Bridge: Static test post 14 - YOOtheme Lab"
@@ -101,27 +103,27 @@ set_explicit() {
 		wp post meta update 540 rank_math_title "Custom title %sep% %sitename%"
 		wp post meta update 540 rank_math_description "Description written by hand."
 		wp post meta update 540 rank_math_facebook_image_id 526
-		wp post meta update 540 rank_math_facebook_image "http://localhost:8080/wp-content/uploads/2026/12/$featured"
+		wp post meta update 540 rank_math_facebook_image "$site/wp-content/uploads/2026/12/$featured"
 		;;
 	yoast)
 		wp post meta update 540 _yoast_wpseo_title "Custom title %%sep%% %%sitename%%"
 		wp post meta update 540 _yoast_wpseo_metadesc "Description written by hand."
 		wp post meta update 540 _yoast_wpseo_opengraph-image-id 526
-		wp post meta update 540 _yoast_wpseo_opengraph-image "http://localhost:8080/wp-content/uploads/2026/12/$featured"
+		wp post meta update 540 _yoast_wpseo_opengraph-image "$site/wp-content/uploads/2026/12/$featured"
 		;;
 	aioseo)
-		wp eval-file /fx/aioseo-explicit.php on "http://localhost:8080/wp-content/uploads/2026/12/$featured"
+		wp eval-file /fx/aioseo-explicit.php on "$site/wp-content/uploads/2026/12/$featured"
 		;;
 	seopress)
 		wp post meta update 540 _seopress_titles_title "Custom title %%sep%% %%sitetitle%%"
 		wp post meta update 540 _seopress_titles_desc "Description written by hand."
-		wp post meta update 540 _seopress_social_fb_img "http://localhost:8080/wp-content/uploads/2026/12/$featured"
+		wp post meta update 540 _seopress_social_fb_img "$site/wp-content/uploads/2026/12/$featured"
 		wp post meta update 540 _seopress_social_fb_img_attachment_id 526
 		;;
 	tsf)
 		wp post meta update 540 _genesis_title "Custom title"
 		wp post meta update 540 _genesis_description "Description written by hand."
-		wp post meta update 540 _social_image_url "http://localhost:8080/wp-content/uploads/2026/12/$featured"
+		wp post meta update 540 _social_image_url "$site/wp-content/uploads/2026/12/$featured"
 		wp post meta update 540 _social_image_id 526
 		;;
 	esac >/dev/null
@@ -210,8 +212,8 @@ done
 # The SEO Framework on a category archive and a static front page: the bridge feeds description and
 # image (archives keep TSF's own title), and what was typed in TSF for the term or the home page wins.
 use_host tsf
-cat_url="http://localhost:8080/category/uncategorized/"
-home_url="http://localhost:8080/"
+cat_url="$site/category/uncategorized/"
+home_url="$site/"
 wp eval-file /fx/setup-wp-archive-front.php archive on >/dev/null
 check tsf-archive "$cat_url" "Category: Uncategorized" "Archive description typed" "Category: Uncategorized - YOOtheme Lab" "$static"
 wp eval-file /fx/setup-wp-archive-front.php archive own >/dev/null

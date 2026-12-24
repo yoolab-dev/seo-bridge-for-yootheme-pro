@@ -6,6 +6,13 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.5.0] — 2026-12-24
+
+Upgrading keeps every element and its stored values. On Joomla, pages with a Meta Description or a
+Browser Page Title typed by hand now show that text instead of the SEO element's value (see Changed).
+Nothing changes in what WordPress sites output. Tested with YOOtheme Pro 5.0.60 on WordPress 7.2,
+Joomla 6.2.2 and Joomla 5.4.12 (PHP 8.3).
+
 ### Added
 
 - Joomla: **How it works** tab on the plugin's edit screen (System → Plugins → System - SEO Bridge
@@ -23,6 +30,11 @@ All notable changes to this project are documented here. The format follows
   it), and so does a Browser Page Title of the menu item that links to the page (og:title follows
   it). The site's Meta Description (global, or set per content language) is a default and is still
   replaced. Before, the element replaced both.
+- **YOOtheme Pro 5.0.60 is the declared minimum** (was 5.0.53): it fixes an unauthenticated remote
+  code execution in YOOtheme Pro itself (CVE-2026-154967). The bridge still runs on 5.0.53–5.0.59,
+  untested; it stays off below 5.0.53, as before.
+- The repository moved to https://github.com/yoolab-dev/seo-bridge-for-yootheme-pro; old links
+  redirect.
 
 ## [0.4.0] — 2026-12-13
 
