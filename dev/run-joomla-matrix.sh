@@ -8,15 +8,20 @@
 #   4. a Schema element (Event) merged into the core graph, linked to its WebPage; with the core
 #      schema.org plugin off, printed as the bridge's own graph;
 #   5. the element's "no structured data" switch: head unchanged, no ld+json and no RDFa on the page;
-#   6. a Meta Description typed on the article wins over the element's description.
+#   6. a Meta Description typed on the article wins over the element's description, while the
+#      content language's Meta Description, a site-wide default, does not;
+#   7. a tag page (its id is a list): the element feeds it, and the Browser Page Title of a menu
+#      item linking to that tag wins.
 # Needs: dist/ built (bin/build.sh) and deployed to plugins/system/seobridge.
 #
 # Usage: dev/run-joomla-matrix.sh [<joomla-container>]   (default: yootheme-lab-joomla-1)
+#        JOOMLA_URL=http://127.0.0.1:8190 for a container on another port (dev/clean-install).
 set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
 container="${1:-yootheme-lab-joomla-1}"
-base="http://127.0.0.1:8090/index.php?option=com_content&view=article&catid=2"
+site="${JOOMLA_URL:-http://127.0.0.1:8090}"
+base="$site/index.php?option=com_content&view=article&catid=2"
 rc=0
 
 fixture() {
@@ -73,6 +78,23 @@ metadesc "${template_id#article=}" "Description written by hand."
 "$root/bin/check_head.py" joomla-own-description "$base&id=${template_id#article=}" "Bridge: " "Description written by hand." \
 	"Bridge: SEO Bridge spike article" "joomla_black.png" || rc=1
 metadesc "${template_id#article=}" ""
+
+# Tag page and per-language description. "off" removes all of it again, also when a check aborts.
+tag_fixture() {
+	docker cp "$root/dev/fixtures/setup-joomla-tag.php" "$container:/tmp/setup-joomla-tag.php"
+	docker exec "$container" php /tmp/setup-joomla-tag.php "$1"
+}
+trap 'tag_fixture off >/dev/null; metadesc "${template_id#article=}" ""' EXIT
+tag_url="$site/index.php?option=com_tags&view=tag&id[0]="
+tag="$(tag_fixture on)"
+"$root/bin/check_head.py" joomla-language-description "$base&id=${template_id#article=}" "Bridge: " "Spike teaser" \
+	"Bridge: SEO Bridge spike article" "joomla_black.png" || rc=1
+"$root/bin/check_head.py" joomla-tag "$tag_url${tag#tag=}" "Tag element title" \
+	"Tag element description" "" "joomla_black.png" || rc=1
+tag="$(tag_fixture titled)"
+"$root/bin/check_head.py" joomla-tag-own-title "$tag_url${tag#tag=}" \
+	"Tag title written by hand" "Tag element description" "Tag title written by hand" "joomla_black.png" || rc=1
+tag_fixture off >/dev/null
 
 # Known starting state: no "Full article image" (also clears the schema cache).
 full_image "${template_id#article=}" ""

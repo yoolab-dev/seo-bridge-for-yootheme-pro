@@ -21,8 +21,8 @@ All notable changes to this project are documented here. The format follows
 - Joomla: what was set by hand now wins over the SEO element, as with the WordPress SEO plugins. A
   Meta Description of the article, its category or its menu item stays (og:description follows
   it), and so does a Browser Page Title of the menu item that links to the page (og:title follows
-  it). The site's global Meta Description is a default and is still replaced. Before, the element
-  replaced both.
+  it). The site's Meta Description (global, or set per content language) is a default and is still
+  replaced. Before, the element replaced both.
 
 ## [0.4.0] — 2026-12-13
 

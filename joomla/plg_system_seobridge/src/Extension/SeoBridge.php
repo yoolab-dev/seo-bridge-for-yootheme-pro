@@ -345,6 +345,19 @@ final class SeoBridge extends CMSPlugin implements SubscriberInterface, Database
         return trim($pageTitle);
     }
 
+    /**
+     * The description Joomla starts every page with. SiteApplication resolves it into the
+     * "page_description" parameter: the content language's Meta Description, else the global one.
+     */
+    private function siteDescription(CMSApplicationInterface $app): string
+    {
+        $default = $app instanceof SiteApplication
+            ? $app->getParams()->get('page_description', '')
+            : $app->get('MetaDesc', '');
+
+        return is_string($default) ? $default : '';
+    }
+
     private function writeHead(PageSeoData $data): void
     {
         $app = $this->getApplication();
@@ -367,10 +380,9 @@ final class SeoBridge extends CMSPlugin implements SubscriberInterface, Database
 
         if ($data->description !== '') {
             $current = $document->getDescription() ?? '';
-            $siteDefault = $app->get('MetaDesc', '');
 
             // A Meta Description typed for this page stays; social previews follow it.
-            if (JoomlaHead::ownDescription($current, is_string($siteDefault) ? $siteDefault : '')) {
+            if (JoomlaHead::ownDescription($current, $this->siteDescription($app))) {
                 $document->setMetaData('og:description', $current, 'property');
             } else {
                 $document->setDescription($data->description);
