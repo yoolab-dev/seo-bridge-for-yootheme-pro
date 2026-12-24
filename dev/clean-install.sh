@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Installs the release zips (dist/seo-bridge-{wordpress,joomla}-<version>.zip) the way a site owner
+# Installs the release zips (dist/yoolab-seo-bridge-for-yootheme-pro-{wordpress,joomla}-<version>.zip) the way a site owner
 # would, on a disposable WordPress + Joomla with YOOtheme Pro and no SEO plugin, then smoke-tests:
 #   - the plugin installs and is active/enabled (WP: `wp plugin install <zip>`, Joomla: CLI
 #     extension:install + enable);
@@ -14,13 +14,13 @@ set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
 compose=(docker compose -f "$root/dev/clean-install/compose.yml")
-version="$(sed -n 's/^ \* Version: *//p' "$root/wordpress/seo-bridge-for-yootheme-pro.php")"
+version="$(sed -n 's/^ \* Version: *//p' "$root/wordpress/yoolab-seo-bridge-for-yootheme-pro.php")"
 rc=0
 
 log() { printf 'event=seo_bridge.clean_install.%s %s\n' "$1" "${2:-}"; }
 fail() { log fail "$1"; rc=1; }
 
-for zip in "$root/dist/seo-bridge-wordpress-$version.zip" "$root/dist/seo-bridge-joomla-$version.zip"; do
+for zip in "$root/dist/yoolab-seo-bridge-for-yootheme-pro-wordpress-$version.zip" "$root/dist/yoolab-seo-bridge-for-yootheme-pro-joomla-$version.zip"; do
 	[[ -f "$zip" ]] || { log error "missing=$zip hint=run_bin/build.sh"; exit 2; }
 done
 
@@ -44,9 +44,9 @@ wp core install --url=http://localhost:8180 --title="SEO Bridge clean install" -
 	--admin_password=clean-local-123 --admin_email=admin@example.test --skip-email >/dev/null
 wp theme install /pkg/yootheme.zip --activate >/dev/null
 wp rewrite structure '/%postname%/' --hard >/dev/null
-wp plugin install "/pkg/dist/seo-bridge-wordpress-$version.zip" --activate >/dev/null
-status="$(wp plugin get seo-bridge-for-yootheme-pro --field=status)"
-pversion="$(wp plugin get seo-bridge-for-yootheme-pro --field=version)"
+wp plugin install "/pkg/dist/yoolab-seo-bridge-for-yootheme-pro-wordpress-$version.zip" --activate >/dev/null
+status="$(wp plugin get yoolab-seo-bridge-for-yootheme-pro --field=status)"
+pversion="$(wp plugin get yoolab-seo-bridge-for-yootheme-pro --field=version)"
 if [[ "$status" == active && "$pversion" == "$version" ]]; then
 	log wp_plugin "status=$status version=$pversion"
 else
@@ -75,7 +75,7 @@ jsql() { jexec joomla-db mariadb -uapp -papp-local joomla -N -e "$1"; }
 jexec -u www-data joomla cp /pkg/yootheme.zip tmp/yootheme.zip
 jcli extension:install --path=tmp/yootheme.zip >/dev/null
 jsql "UPDATE ${prefix}template_styles SET home = IF(template='yootheme', '1', '0') WHERE client_id = 0;"
-jexec -u www-data joomla cp "/pkg/dist/seo-bridge-joomla-$version.zip" tmp/seo-bridge.zip
+jexec -u www-data joomla cp "/pkg/dist/yoolab-seo-bridge-for-yootheme-pro-joomla-$version.zip" tmp/seo-bridge.zip
 jcli extension:install --path=tmp/seo-bridge.zip >/dev/null
 # A plugin installed from the CLI starts disabled, as from the admin installer.
 jsql "UPDATE ${prefix}extensions SET enabled = 1 WHERE type = 'plugin' AND folder = 'system' AND element = 'seobridge';"

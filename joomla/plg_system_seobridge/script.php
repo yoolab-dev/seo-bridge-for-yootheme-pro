@@ -30,7 +30,7 @@ class PlgSystemSeobridgeInstallerScript extends InstallerScript
     {
         if ($type !== 'uninstall' && PHP_VERSION_ID < 80300) {
             Factory::getApplication()->enqueueMessage(
-                htmlspecialchars('SEO Bridge for YOOtheme Pro needs PHP 8.3 or newer (this site runs ' . PHP_VERSION . '). Nothing was installed.', ENT_QUOTES, 'UTF-8'),
+                htmlspecialchars('Yoolab SEO Bridge for YOOtheme Pro needs PHP 8.3 or newer (this site runs ' . PHP_VERSION . '). Nothing was installed.', ENT_QUOTES, 'UTF-8'),
                 'error',
             );
 

@@ -52,7 +52,7 @@ final class Plugin
             add_filter('template_include', [self::class, 'resolve'], 999);
 
             if (is_admin()) {
-                Admin::boot($dir . '/seo-bridge-for-yootheme-pro.php');
+                Admin::boot($dir . '/yoolab-seo-bridge-for-yootheme-pro.php');
             }
 
             // Record what the SEO plugin's final graph covers (printed in wp_head, before the
@@ -242,7 +242,7 @@ final class Plugin
                 '<div class="notice notice-error"><p>%s</p></div>',
                 esc_html(sprintf(
                     /* translators: 1: installed YOOtheme Pro version, 2: minimum version */
-                    __('SEO Bridge for YOOtheme Pro is inactive: YOOtheme Pro %1$s has a critical security vulnerability (CVE-2026-102785). Update YOOtheme Pro to %2$s or later.', 'seo-bridge-for-yootheme-pro'),
+                    __('Yoolab SEO Bridge for YOOtheme Pro is inactive: YOOtheme Pro %1$s has a critical security vulnerability (CVE-2026-102785). Update YOOtheme Pro to %2$s or later.', 'yoolab-seo-bridge-for-yootheme-pro'),
                     is_string($version) && $version !== '' ? $version : '(unknown version)',
                     ThemeVersion::MINIMUM,
                 )),

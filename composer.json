@@ -1,6 +1,6 @@
 {
-    "name": "seo-bridge/seo-bridge-for-yootheme-pro",
-    "description": "Development tooling for SEO Bridge for YOOtheme Pro (tests and static analysis). Not shipped in the plugin packages.",
+    "name": "yoolab/seo-bridge-for-yootheme-pro",
+    "description": "Development tooling for Yoolab SEO Bridge for YOOtheme Pro (tests and static analysis). Not shipped in the plugin packages.",
     "license": "MIT",
     "type": "project",
     "require": {
