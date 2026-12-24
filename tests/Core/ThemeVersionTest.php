@@ -14,7 +14,7 @@ final class ThemeVersionTest extends TestCase
     public static function versions(): iterable
     {
         yield 'first fixed release' => ['5.0.53', true];
-        yield 'current 5.0.x' => ['5.0.58', true];
+        yield 'current 5.0.x' => ['5.0.60', true];
         yield '5.1 beta' => ['5.1.0-beta.2', true];
         yield 'two-digit minor' => ['5.10.0', true];
         yield 'last vulnerable' => ['5.0.52', false];
