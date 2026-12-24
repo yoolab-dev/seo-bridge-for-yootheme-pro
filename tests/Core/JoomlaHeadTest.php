@@ -36,4 +36,26 @@ final class JoomlaHeadTest extends TestCase
     {
         self::assertTrue(JoomlaHead::ownTitle(['option' => 'com_content', 'view' => 'featured'], 'Home', 'com_content', 'featured', 0));
     }
+
+    public function testTagPagesCarryListsOfIds(): void
+    {
+        // com_tags links with "id[0]=2": Joomla gives arrays for the menu item and the request.
+        $query = ['option' => 'com_tags', 'view' => 'tag', 'id' => ['2', '5']];
+
+        self::assertTrue(JoomlaHead::ownTitle($query, 'Hand title', 'com_tags', 'tag', [2]));
+        self::assertTrue(JoomlaHead::ownTitle($query, 'Hand title', 'com_tags', 'tag', 5), 'single id');
+        self::assertFalse(JoomlaHead::ownTitle($query, 'Hand title', 'com_tags', 'tag', [3]), 'another tag');
+        self::assertFalse(JoomlaHead::ownTitle($query, 'Hand title', 'com_tags', 'tag', []), 'no tag');
+    }
+
+    public function testUnusableRequestValuesNeverMatchAndNeverThrow(): void
+    {
+        $query = ['option' => 'com_content', 'view' => 'article', 'id' => '12'];
+
+        self::assertFalse(JoomlaHead::ownTitle($query, 'Hand title', ['com_content'], ['article'], 12), 'view[]=article');
+        self::assertFalse(JoomlaHead::ownTitle($query, 'Hand title', 'com_content', 'article', [[12]]), 'nested ids');
+        self::assertFalse(JoomlaHead::ownTitle($query, 'Hand title', 'com_content', 'article', null), 'no id');
+        self::assertFalse(JoomlaHead::ownTitle(['id' => 0] + $query, 'Hand title', 'com_content', 'article', 0), 'id 0 is no page');
+        self::assertTrue(JoomlaHead::ownTitle(['id' => '12:alias'] + $query, 'Hand title', 'com_content', 'article', 12), 'slug');
+    }
 }

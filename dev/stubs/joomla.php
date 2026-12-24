@@ -241,14 +241,18 @@ namespace Joomla\CMS\Event\Plugin\System\Schemaorg {
 }
 
 namespace Joomla\Input {
+    /**
+     * Joomla documents scalar return types for these, but its filter runs on each element of an
+     * array: "id[0]=2" makes getInt('id') return an array. Hence `mixed`.
+     */
     class Input
     {
-        public function getCmd(string $name, string $default = ''): string
+        public function getCmd(string $name, string $default = ''): mixed
         {
             return $default;
         }
 
-        public function getInt(string $name, int $default = 0): int
+        public function getInt(string $name, int $default = 0): mixed
         {
             return $default;
         }
@@ -281,6 +285,7 @@ namespace Joomla\CMS\Menu {
 namespace Joomla\CMS\Application {
     use Joomla\CMS\Menu\AbstractMenu;
     use Joomla\Input\Input;
+    use Joomla\Registry\Registry;
 
     abstract class SiteApplication implements CMSApplicationInterface
     {
@@ -292,6 +297,11 @@ namespace Joomla\CMS\Application {
         public function getInput(): Input
         {
             return new Input();
+        }
+
+        public function getParams(?string $option = null): Registry
+        {
+            return new Registry();
         }
     }
 }

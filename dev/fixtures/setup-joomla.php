@@ -8,8 +8,9 @@ $c = new JConfig();
 $db = new mysqli($c->host, $c->user, $c->password, $c->db);
 $p = $c->dbprefix;
 
-// Article 1 has its own builder layout (templates never apply to it): restore its title, use a plain article.
-$db->query("UPDATE {$p}content SET title = 'asdfadsfasdf' WHERE id = 1");
+// Sandbox article 1 has its own builder layout (templates never apply to it): restore its title, use a
+// plain article. On a fresh Joomla (dev/clean-install) article 1 is the fixture's own: leave it alone.
+$db->query("UPDATE {$p}content SET title = 'asdfadsfasdf' WHERE id = 1 AND alias <> 'seo-bridge-spike'");
 
 $images = json_encode(['image_intro' => 'images/joomla_black.png', 'image_intro_alt' => 'Joomla logo']);
 $intro = '<p>Spike teaser: this <strong>intro text</strong> should become the meta description.</p>';
