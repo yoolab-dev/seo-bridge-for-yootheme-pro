@@ -6,6 +6,24 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.6.0] — 2026-12-24
+
+New name; nothing changes in what the plugin outputs. Every element and its stored values stay.
+**WordPress: one manual step.** The folder name changed, so this version installs next to the old
+one: activate it, then deactivate and delete *SEO Bridge for YOOtheme Pro*. Joomla updates in place.
+
+### Changed
+
+- The project is now called **Yoolab SEO Bridge for YOOtheme Pro**. WordPress: plugin name, folder and
+  text domain `yoolab-seo-bridge-for-yootheme-pro`. Joomla: *System - Yoolab SEO Bridge for YOOtheme
+  Pro*, same element `seobridge`, so updates and the enabled state are unaffected. Menu entries and
+  tabs keep the short name *SEO Bridge*.
+- WordPress: while a copy of 0.5.0 or older is still active, this one waits and shows a notice, so no
+  head tag or structured data is printed twice.
+- The repository moved to https://github.com/yoolab-dev/yoolab-seo-bridge-for-yootheme-pro (old links
+  redirect), and the release files are named
+  `yoolab-seo-bridge-for-yootheme-pro-{wordpress,joomla}-<version>.zip`.
+
 ## [0.5.0] — 2026-12-24
 
 Upgrading keeps every element and its stored values. On Joomla, pages with a Meta Description or a

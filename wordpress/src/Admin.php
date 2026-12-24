@@ -40,8 +40,8 @@ final class Admin
     public static function menu(): void
     {
         add_management_page(
-            __('SEO Bridge', 'seo-bridge-for-yootheme-pro'),
-            __('SEO Bridge', 'seo-bridge-for-yootheme-pro'),
+            __('SEO Bridge', 'yoolab-seo-bridge-for-yootheme-pro'),
+            __('SEO Bridge', 'yoolab-seo-bridge-for-yootheme-pro'),
             self::CAPABILITY,
             self::SLUG,
             [self::class, 'renderPage'],
@@ -56,7 +56,7 @@ final class Admin
     public static function actionLinks(array $links): array
     {
         if (current_user_can(self::CAPABILITY)) {
-            array_unshift($links, sprintf('<a href="%s">%s</a>', esc_url(self::pageUrl()), esc_html__('How it works', 'seo-bridge-for-yootheme-pro')));
+            array_unshift($links, sprintf('<a href="%s">%s</a>', esc_url(self::pageUrl()), esc_html__('How it works', 'yoolab-seo-bridge-for-yootheme-pro')));
         }
 
         return $links;
@@ -68,7 +68,7 @@ final class Admin
             return;
         }
 
-        add_meta_box(self::SLUG, __('SEO Bridge', 'seo-bridge-for-yootheme-pro'), [self::class, 'renderMetaBox'], $postType, 'side', 'low');
+        add_meta_box(self::SLUG, __('SEO Bridge', 'yoolab-seo-bridge-for-yootheme-pro'), [self::class, 'renderMetaBox'], $postType, 'side', 'low');
     }
 
     public static function renderMetaBox(WP_Post $post): void
@@ -83,14 +83,14 @@ final class Admin
 
             $source = sprintf(
                 /* translators: %s: YOOtheme template name */
-                LayoutUsage::isEmpty($usage) ? __('This post uses the YOOtheme template “%s”, which has no SEO element.', 'seo-bridge-for-yootheme-pro') : __('Search and social values for this post come from the YOOtheme template “%s”.', 'seo-bridge-for-yootheme-pro'),
+                LayoutUsage::isEmpty($usage) ? __('This post uses the YOOtheme template “%s”, which has no SEO element.', 'yoolab-seo-bridge-for-yootheme-pro') : __('Search and social values for this post come from the YOOtheme template “%s”.', 'yoolab-seo-bridge-for-yootheme-pro'),
                 $name,
             );
         } elseif (($own = self::ownLayout($post)) !== null && !LayoutUsage::isEmpty($usage = LayoutUsage::summarize($own))) {
-            $source = __('Search and social values for this page come from the SEO element in its builder layout.', 'seo-bridge-for-yootheme-pro');
+            $source = __('Search and social values for this page come from the SEO element in its builder layout.', 'yoolab-seo-bridge-for-yootheme-pro');
         } else {
             $usage = null;
-            $source = __('No SEO element applies to this post.', 'seo-bridge-for-yootheme-pro');
+            $source = __('No SEO element applies to this post.', 'yoolab-seo-bridge-for-yootheme-pro');
         }
 
         echo '<p>' . esc_html($source) . '</p>';
@@ -103,11 +103,11 @@ final class Admin
             }
         } elseif (in_array($host, ['yoast', 'rankmath', 'aioseo', 'seopress', 'tsf'], true)) {
             /* translators: %s: SEO plugin name */
-            echo '<p>' . esc_html(sprintf(__('%s uses its own values.', 'seo-bridge-for-yootheme-pro'), self::hostName($host))) . '</p>';
+            echo '<p>' . esc_html(sprintf(__('%s uses its own values.', 'yoolab-seo-bridge-for-yootheme-pro'), self::hostName($host))) . '</p>';
         }
 
         if (current_user_can(self::CAPABILITY)) {
-            printf('<p><a href="%s">%s</a></p>', esc_url(self::pageUrl()), esc_html__('How SEO Bridge works', 'seo-bridge-for-yootheme-pro'));
+            printf('<p><a href="%s">%s</a></p>', esc_url(self::pageUrl()), esc_html__('How SEO Bridge works', 'yoolab-seo-bridge-for-yootheme-pro'));
         }
     }
 
@@ -122,53 +122,53 @@ final class Admin
         $pages = self::builderPages();
 
         echo '<div class="wrap">';
-        echo '<h1>' . esc_html__('SEO Bridge for YOOtheme Pro', 'seo-bridge-for-yootheme-pro') . '</h1>';
+        echo '<h1>' . esc_html__('Yoolab SEO Bridge for YOOtheme Pro', 'yoolab-seo-bridge-for-yootheme-pro') . '</h1>';
 
-        echo '<h2>' . esc_html__('How it works', 'seo-bridge-for-yootheme-pro') . '</h2><ol>';
+        echo '<h2>' . esc_html__('How it works', 'yoolab-seo-bridge-for-yootheme-pro') . '</h2><ol>';
         foreach ([
-            __('Open YOOtheme Pro, go to Templates (or a page built with the builder) and add the SEO element from the Yoolab group.', 'seo-bridge-for-yootheme-pro'),
-            __('Bind its fields to dynamic content: the post title, the excerpt, the featured image, a custom field.', 'seo-bridge-for-yootheme-pro'),
-            __('Every page that template renders gets those values in its head and social previews.', 'seo-bridge-for-yootheme-pro'),
+            __('Open YOOtheme Pro, go to Templates (or a page built with the builder) and add the SEO element from the Yoolab group.', 'yoolab-seo-bridge-for-yootheme-pro'),
+            __('Bind its fields to dynamic content: the post title, the excerpt, the featured image, a custom field.', 'yoolab-seo-bridge-for-yootheme-pro'),
+            __('Every page that template renders gets those values in its head and social previews.', 'yoolab-seo-bridge-for-yootheme-pro'),
         ] as $step) {
             echo '<li>' . esc_html($step) . '</li>';
         }
-        echo '</ol><p>' . esc_html__('There is nothing to set on this page: dynamic content can only be bound in the builder, and one template covers every post it renders. The Schema element (also in Yoolab) adds structured data: events, products, local businesses, videos.', 'seo-bridge-for-yootheme-pro') . '</p>';
+        echo '</ol><p>' . esc_html__('There is nothing to set on this page: dynamic content can only be bound in the builder, and one template covers every post it renders. The Schema element (also in Yoolab) adds structured data: events, products, local businesses, videos.', 'yoolab-seo-bridge-for-yootheme-pro') . '</p>';
 
-        echo '<h2>' . esc_html__('Your SEO plugin', 'seo-bridge-for-yootheme-pro') . '</h2>';
+        echo '<h2>' . esc_html__('Your SEO plugin', 'yoolab-seo-bridge-for-yootheme-pro') . '</h2>';
         echo '<p>' . esc_html(self::precedence($host)) . '</p>';
 
-        echo '<h2>' . esc_html__('Templates with SEO elements', 'seo-bridge-for-yootheme-pro') . '</h2>';
+        echo '<h2>' . esc_html__('Templates with SEO elements', 'yoolab-seo-bridge-for-yootheme-pro') . '</h2>';
 
         if ($templates === []) {
-            echo '<p>' . esc_html__('No template has an SEO or Schema element yet.', 'seo-bridge-for-yootheme-pro') . '</p>';
+            echo '<p>' . esc_html__('No template has an SEO or Schema element yet.', 'yoolab-seo-bridge-for-yootheme-pro') . '</p>';
         } else {
             self::table(
-                [__('Template', 'seo-bridge-for-yootheme-pro'), __('Applies to', 'seo-bridge-for-yootheme-pro'), __('Sets', 'seo-bridge-for-yootheme-pro'), ''],
+                [__('Template', 'yoolab-seo-bridge-for-yootheme-pro'), __('Applies to', 'yoolab-seo-bridge-for-yootheme-pro'), __('Sets', 'yoolab-seo-bridge-for-yootheme-pro'), ''],
                 array_map(static fn(array $t): array => [
-                    esc_html($t['name']) . ($t['disabled'] ? ' <em>(' . esc_html__('disabled', 'seo-bridge-for-yootheme-pro') . ')</em>' : ''),
-                    esc_html(self::typeLabel($t['type'])) . ($t['conditions'] ? '<br><small>' . esc_html__('Only content matching its conditions', 'seo-bridge-for-yootheme-pro') . '</small>' : ''),
+                    esc_html($t['name']) . ($t['disabled'] ? ' <em>(' . esc_html__('disabled', 'yoolab-seo-bridge-for-yootheme-pro') . ')</em>' : ''),
+                    esc_html(self::typeLabel($t['type'])) . ($t['conditions'] ? '<br><small>' . esc_html__('Only content matching its conditions', 'yoolab-seo-bridge-for-yootheme-pro') . '</small>' : ''),
                     esc_html(self::describe($t['usage'])),
-                    sprintf('<a href="%s">%s</a>', esc_url(self::customizerUrl(self::previewUrl($t['type']))), esc_html__('Open in YOOtheme', 'seo-bridge-for-yootheme-pro')),
+                    sprintf('<a href="%s">%s</a>', esc_url(self::customizerUrl(self::previewUrl($t['type']))), esc_html__('Open in YOOtheme', 'yoolab-seo-bridge-for-yootheme-pro')),
                 ], $templates),
             );
         }
 
-        echo '<h2>' . esc_html__('Pages built with the builder', 'seo-bridge-for-yootheme-pro') . '</h2>';
+        echo '<h2>' . esc_html__('Pages built with the builder', 'yoolab-seo-bridge-for-yootheme-pro') . '</h2>';
 
         if ($pages === []) {
-            echo '<p>' . esc_html__('No builder page has an SEO or Schema element. A page shown through a template uses the template’s element.', 'seo-bridge-for-yootheme-pro') . '</p>';
+            echo '<p>' . esc_html__('No builder page has an SEO or Schema element. A page shown through a template uses the template’s element.', 'yoolab-seo-bridge-for-yootheme-pro') . '</p>';
         } else {
             self::table(
-                [__('Page', 'seo-bridge-for-yootheme-pro'), __('Sets', 'seo-bridge-for-yootheme-pro'), ''],
+                [__('Page', 'yoolab-seo-bridge-for-yootheme-pro'), __('Sets', 'yoolab-seo-bridge-for-yootheme-pro'), ''],
                 array_map(static fn(array $p): array => [
                     esc_html($p['title']),
                     esc_html(self::describe($p['usage'])),
-                    sprintf('<a href="%s">%s</a>', esc_url(self::customizerUrl($p['url'])), esc_html__('Open in YOOtheme', 'seo-bridge-for-yootheme-pro')),
+                    sprintf('<a href="%s">%s</a>', esc_url(self::customizerUrl($p['url'])), esc_html__('Open in YOOtheme', 'yoolab-seo-bridge-for-yootheme-pro')),
                 ], $pages),
             );
         }
 
-        printf('<p><a class="button button-primary" href="%s">%s</a></p>', esc_url(self::customizerUrl(home_url('/'))), esc_html__('Open YOOtheme Pro', 'seo-bridge-for-yootheme-pro'));
+        printf('<p><a class="button button-primary" href="%s">%s</a></p>', esc_url(self::customizerUrl(home_url('/'))), esc_html__('Open YOOtheme Pro', 'yoolab-seo-bridge-for-yootheme-pro'));
         echo '</div>';
     }
 
@@ -247,22 +247,22 @@ final class Admin
     private static function describe(array $usage): string
     {
         $labels = [
-            'seo_title' => __('title', 'seo-bridge-for-yootheme-pro'),
-            'seo_description' => __('description', 'seo-bridge-for-yootheme-pro'),
-            'seo_image' => __('social image', 'seo-bridge-for-yootheme-pro'),
+            'seo_title' => __('title', 'yoolab-seo-bridge-for-yootheme-pro'),
+            'seo_description' => __('description', 'yoolab-seo-bridge-for-yootheme-pro'),
+            'seo_image' => __('social image', 'yoolab-seo-bridge-for-yootheme-pro'),
         ];
         $parts = [];
 
         foreach ($usage['fields'] as $field => $kind) {
-            $parts[] = $labels[$field] . ' (' . ($kind === 'dynamic' ? __('dynamic', 'seo-bridge-for-yootheme-pro') : __('fixed text', 'seo-bridge-for-yootheme-pro')) . ')';
+            $parts[] = $labels[$field] . ' (' . ($kind === 'dynamic' ? __('dynamic', 'yoolab-seo-bridge-for-yootheme-pro') : __('fixed text', 'yoolab-seo-bridge-for-yootheme-pro')) . ')';
         }
 
         if ($usage['schema_types'] !== []) {
             /* translators: %s: comma-separated schema.org types, e.g. "Event, Product" */
-            $parts[] = sprintf(__('structured data: %s', 'seo-bridge-for-yootheme-pro'), implode(', ', $usage['schema_types']));
+            $parts[] = sprintf(__('structured data: %s', 'yoolab-seo-bridge-for-yootheme-pro'), implode(', ', $usage['schema_types']));
         }
 
-        return $parts === [] ? __('Nothing yet: its fields are empty.', 'seo-bridge-for-yootheme-pro') : ucfirst(implode('; ', $parts)) . '.';
+        return $parts === [] ? __('Nothing yet: its fields are empty.', 'yoolab-seo-bridge-for-yootheme-pro') : ucfirst(implode('; ', $parts)) . '.';
     }
 
     /** Which value wins, in the words of the SEO plugin that renders the head. */
@@ -270,9 +270,9 @@ final class Admin
     {
         return match ($host) {
             /* translators: %s: SEO plugin name */
-            'yoast', 'rankmath', 'aioseo', 'seopress', 'tsf' => sprintf(__('%s renders the head. A value you set for a single post in %s (SEO title, meta description, social image) takes priority; the SEO element fills in everything left empty.', 'seo-bridge-for-yootheme-pro'), self::hostName($host), self::hostName($host)),
-            'other' => __('The active SEO plugin is not supported yet: it keeps its own values. Schema elements still add their structured data.', 'seo-bridge-for-yootheme-pro'),
-            default => __('No SEO plugin is active: SEO Bridge prints the description and social tags itself and replaces the post title in the page title.', 'seo-bridge-for-yootheme-pro'),
+            'yoast', 'rankmath', 'aioseo', 'seopress', 'tsf' => sprintf(__('%s renders the head. A value you set for a single post in %s (SEO title, meta description, social image) takes priority; the SEO element fills in everything left empty.', 'yoolab-seo-bridge-for-yootheme-pro'), self::hostName($host), self::hostName($host)),
+            'other' => __('The active SEO plugin is not supported yet: it keeps its own values. Schema elements still add their structured data.', 'yoolab-seo-bridge-for-yootheme-pro'),
+            default => __('No SEO plugin is active: SEO Bridge prints the description and social tags itself and replaces the post title in the page title.', 'yoolab-seo-bridge-for-yootheme-pro'),
         };
     }
 
@@ -293,13 +293,13 @@ final class Admin
         };
 
         return match (true) {
-            str_starts_with($type, 'single-') => sprintf(__('Single %s', 'seo-bridge-for-yootheme-pro'), $label('post_type', substr($type, 7))),
-            str_starts_with($type, 'archive-') => sprintf(__('%s archive', 'seo-bridge-for-yootheme-pro'), $label('post_type', substr($type, 8))),
-            str_starts_with($type, 'taxonomy-') => sprintf(__('%s archive', 'seo-bridge-for-yootheme-pro'), $label('taxonomy', substr($type, 9))),
-            $type === 'author-archive' => __('Author archive', 'seo-bridge-for-yootheme-pro'),
-            $type === 'date-archive' => __('Date archive', 'seo-bridge-for-yootheme-pro'),
-            $type === 'search' => __('Search results', 'seo-bridge-for-yootheme-pro'),
-            $type === 'error-404' => __('404 page', 'seo-bridge-for-yootheme-pro'),
+            str_starts_with($type, 'single-') => sprintf(__('Single %s', 'yoolab-seo-bridge-for-yootheme-pro'), $label('post_type', substr($type, 7))),
+            str_starts_with($type, 'archive-') => sprintf(__('%s archive', 'yoolab-seo-bridge-for-yootheme-pro'), $label('post_type', substr($type, 8))),
+            str_starts_with($type, 'taxonomy-') => sprintf(__('%s archive', 'yoolab-seo-bridge-for-yootheme-pro'), $label('taxonomy', substr($type, 9))),
+            $type === 'author-archive' => __('Author archive', 'yoolab-seo-bridge-for-yootheme-pro'),
+            $type === 'date-archive' => __('Date archive', 'yoolab-seo-bridge-for-yootheme-pro'),
+            $type === 'search' => __('Search results', 'yoolab-seo-bridge-for-yootheme-pro'),
+            $type === 'error-404' => __('404 page', 'yoolab-seo-bridge-for-yootheme-pro'),
             default => $type,
         };
     }

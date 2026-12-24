@@ -1,10 +1,10 @@
-# SEO Bridge for YOOtheme Pro
+# Yoolab SEO Bridge for YOOtheme Pro
 
 Open-source bridge (MIT) between YOOtheme Pro and the SEO plugin your site already
 uses. It feeds that plugin with values it cannot see in a YOOtheme site: dynamic-template fields
 as title, description and social image. It does **not** replace your SEO plugin.
 
-**Status:** 0.5.0 — [released](https://github.com/yoolab-dev/seo-bridge-for-yootheme-pro/releases/tag/v0.5.0). It has been tested on WordPress
+**Status:** 0.6.0 — [released](https://github.com/yoolab-dev/yoolab-seo-bridge-for-yootheme-pro/releases/tag/v0.6.0). It has been tested on WordPress
 (Yoast, Rank Math, All in One SEO, SEOPress, The SEO Framework, no SEO plugin) and Joomla 5.4 and 6.2 (core schema.org on and off) with YOOtheme Pro 5.0.60.
 The log of every step is in [docs/spike-phase0.md](docs/spike-phase0.md); the changes are in
 [CHANGELOG.md](CHANGELOG.md).
@@ -15,10 +15,16 @@ structured data.
 
 ## Install
 
-- **WordPress:** Plugins → Add New → Upload Plugin → `seo-bridge-wordpress-<version>.zip`, then
+- **WordPress:** Plugins → Add New → Upload Plugin → `yoolab-seo-bridge-for-yootheme-pro-wordpress-<version>.zip`, then
   activate it.
-- **Joomla:** System → Install → Extensions → upload `seo-bridge-joomla-<version>.zip`, then enable
-  **System - SEO Bridge for YOOtheme Pro** in the plugin manager.
+- **Joomla:** System → Install → Extensions → upload `yoolab-seo-bridge-for-yootheme-pro-joomla-<version>.zip`, then enable
+  **System - Yoolab SEO Bridge for YOOtheme Pro** in the plugin manager.
+
+**Upgrading from 0.5.0 or older.** The plugin was called *SEO Bridge for YOOtheme Pro* until then.
+On Joomla, install the new zip over it as usual. On WordPress the folder name changed, so the new
+version appears as a second plugin: activate it, then deactivate and delete the older one. While
+both are active the new one waits and shows a notice, so no tag is printed twice. Your elements are
+stored in YOOtheme's layouts and stay as they are.
 
 Check the download against `SHA256SUMS` (`sha256sum -c SHA256SUMS`). Requirements: PHP 8.3+ and
 YOOtheme Pro 5.0.60 or later.
@@ -58,7 +64,7 @@ first; the bridge turns itself back on.
    elements, what each one sets and which value wins with your SEO plugin, with links into the
    builder. The post editor shows a **SEO Bridge** box naming the template (matched the way the
    theme matches it) or layout that feeds that post.
-   Joomla: the same help is the **How it works** tab of *System - SEO Bridge for YOOtheme Pro*
+   Joomla: the same help is the **How it works** tab of *System - Yoolab SEO Bridge for YOOtheme Pro*
    (System → Plugins), and the article editor has a **SEO Bridge** tab naming the template or
    layout that feeds that article.
 
@@ -83,7 +89,7 @@ first; the bridge turns itself back on.
 ## Build and check
 
 ```bash
-bin/build.sh                 # dist/seo-bridge-{wordpress,joomla}-<version>.zip + SHA256SUMS
+bin/build.sh                 # dist/yoolab-seo-bridge-for-yootheme-pro-{wordpress,joomla}-<version>.zip + SHA256SUMS
 dev/clean-install.sh         # install the zips on a fresh, disposable WP + Joomla and smoke-test
 dev/run-wp-matrix.sh         # every WordPress host on the shared sandbox
 dev/run-joomla-matrix.sh     # Joomla, core schema.org on and off

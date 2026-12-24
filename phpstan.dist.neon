@@ -21,3 +21,6 @@ parameters:
         - dev/stubs/yootheme.php
         - dev/stubs/joomla.php
         - dev/stubs/seo-plugins.php
+        - dev/stubs/wordpress.php
+    dynamicConstantNames:
+        WP_PLUGIN_DIR: string
